@@ -22,6 +22,7 @@ public class MyLogger {
         backingLogger.warn(new ObjectMessage(Map.of(key, value)));
     }
 
+    // same approach as Map.of()
     public void warn(String key, Object value, String key2, Object value2) {
         backingLogger.warn(new ObjectMessage(Map.of(key, value, key2, value2)));
     }
