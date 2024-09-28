@@ -2,52 +2,58 @@ package debugger;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 public class SomeoneAddIncorrectValue {
 
     public static void main(String[] args) {
         // ...
 
-        aLotOfCodeThatAddsElementsToList();
+        aLotOfCodeThatAddsMessagesToQueue();
 
         // ...
 
-        for (String each : list) {
-            save(each);
+        for (Message message : queue) {
+            process(message);
         }
     }
 
-    private static void aLotOfCodeThatAddsElementsToList() {
-        addToList(item1);
+    private static void aLotOfCodeThatAddsMessagesToQueue() {
+        addToQueue(message1);
 
-        for (String item : items) {
-            addToList(item);
+        for (Message message : messages) {
+            addToQueue(message);
         }
 
-        addToList(item4);
+        addToQueue(message4);
 
-        addToList(item3);
+        addToQueue(message3);
     }
 
-    private static void addToList(String entry) {
-        list.add(entry);
+    private static void addToQueue(Message message) {
+        queue.add(message);
     }
 
-    private static void save(String each) {
-        if (each == null) {
-            throw new NullPointerException("each is null");
+    private static void process(Message message) {
+        if (message == null) {
+            throw new NullPointerException("message is null");
         }
     }
 
-    private static String item1 = "Item 1";
-    private static String item2 = "Item 2";
-    private static String item3 = "Item 3";
-    private static String item4 = null;
+    private static Message message1 = new Message("Item 1");
+    private static Message message2 = new Message("Item 2");
+    private static Message message3 = new Message("Item 3");
+    private static Message message4 = null;
 
-    private static List<String> list = new ArrayList<>();
+    private static List<Message> queue = new ArrayList<>();
 
-    private static List<String> items = List.of(
-            "Item 11", "Item 12", "Item 13", "Item 14", "Item 15", "Item 16");
+    private static List<Message> messages = Stream.of(
+            "Item 11", "Item 12", "Item 13", "Item 14", "Item 15", "Item 16")
+            .map(Message::new)
+            .toList();
 
+
+    private record Message(String text) {
+    }
 
 }
