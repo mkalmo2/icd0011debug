@@ -6,9 +6,9 @@ public class StructuredLoggingExample2 {
             StructuredLoggingExample2.class);
 
     public static void main(String[] args) {
-        LOGGER.warn("user", "myLoggerUser", "age", 20);
-
         LOGGER.info("message", "db initialized");
+
+        LOGGER.warn("user", "myLoggerUser", "age", 20);
     }
 
 }
