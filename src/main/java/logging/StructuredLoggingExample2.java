@@ -8,7 +8,7 @@ public class StructuredLoggingExample2 {
     public static void main(String[] args) {
         LOGGER.info("message", "db initialized");
 
-        LOGGER.warn("user", "myLoggerUser", "age", 20);
+        LOGGER.warn("user", "User1", "age", 20);
     }
 
 }

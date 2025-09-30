@@ -15,7 +15,7 @@ public class StructuredLoggingExample1 {
 
     public static void main(String[] args) {
         Map<String, Object> logData = new HashMap<>();
-        logData.put("user", "testuser");
+        logData.put("message", "this is test");
         logData.put("age", 25);
 
         LOGGER.warn(new ObjectMessage(logData));

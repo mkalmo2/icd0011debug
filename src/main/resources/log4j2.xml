@@ -3,18 +3,12 @@
     <Appenders>
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout
-                pattern="%c{0}:%L %msg%n"/>
-        </Console>
-        <Console name="Console2" target="SYSTEM_OUT">
-            <JsonTemplateLayout
-                eventTemplateUri="classpath:myLayout.json"/>
+                pattern="%c{0}:%L %-5level%msg%n"/>
         </Console>
     </Appenders>
     <Loggers>
         <Root level="info">
             <AppenderRef ref="Console"/>
-
-            <AppenderRef ref="Console2"/>
         </Root>
     </Loggers>
 </Configuration>
